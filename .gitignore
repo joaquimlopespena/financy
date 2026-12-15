@@ -1,0 +1,25 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+
+# Variáveis de ambiente (use .env.example como modelo)
+.env
+.env.*
+!.env.example
+
+# Banco SQLite local e código gerado pelo Prisma
+*.db
+*.db-journal
+backend/prisma/db/
+backend/src/generated/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
