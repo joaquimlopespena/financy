@@ -1,0 +1,31 @@
+# Sobe o Financy (backend + frontend) sem instalar Node na máquina.
+#   Subir:  docker compose up -d      Parar: docker compose down
+#   Logs:   docker compose logs -f
+# Front: http://localhost:5173  |  API GraphQL: http://localhost:3000/graphql
+# O primeiro start demora porque roda `npm install` dentro dos containers.
+services:
+  backend:
+    image: node:20-alpine
+    user: "1000:1000"   # mesmo uid do usuário comum do Linux; ajuste se o seu for outro
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      HOME: /tmp
+      JWT_SECRET: troque-isto-fora-de-testes
+      DATABASE_URL: file:./prisma/db/dev.db
+    ports:
+      - "3000:3000"
+    command: sh -c "mkdir -p prisma/db && npm install && npx prisma generate && npx prisma migrate deploy && npm run dev"
+
+  frontend:
+    image: node:20-alpine
+    user: "1000:1000"
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    environment:
+      HOME: /tmp
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
